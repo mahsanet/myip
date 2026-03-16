@@ -75,6 +75,7 @@ const (
 	ASNOpenDNS            uint32 = 4200000002
 	ASNCloudflareCHAOS    uint32 = 4200000003
 	ASNCloudflareStandard uint32 = 4200000004
+	ASNAkamai             uint32 = 4200000005
 )
 
 // Source describes a DNS-based IP reflection endpoint.
@@ -119,6 +120,14 @@ var defaultSources = []Source{
 		RecordType:  mdns.TypeTXT,
 		RecordClass: mdns.ClassINET,
 		ASN:         ASNCloudflareStandard,
+	},
+	{
+		Name:        "akamai",
+		ServerAddr:  "ns1-1.akamaitech.net.",
+		RecordName:  "whoami.akamai.net.",
+		RecordType:  mdns.TypeA,
+		RecordClass: mdns.ClassINET,
+		ASN:         ASNAkamai,
 	},
 }
 
